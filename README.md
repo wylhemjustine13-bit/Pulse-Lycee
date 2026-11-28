@@ -1,23 +1,29 @@
 # Hiera Sociale
 
-Hiera Sociale est un projet de réseau social pensé pour la communauté scolaire et destiné à évoluer dans l'écosystème Hiera.
+Hiera Sociale est un réseau social pensé pour la communauté scolaire et destiné à évoluer dans l'écosystème Hiera.
 
 ## Prototype disponible
 
-L'interface actuelle est une démonstration web responsive, utilisable sur téléphone et ordinateur.
+Cette version est une démonstration web responsive, conçue pour téléphone et ordinateur.
 
 - Fil d'actualité : créer des publications locales et réagir avec « J'aime ».
 - Groupes : consulter des exemples et créer des groupes de démonstration.
 - Messages : essayer une conversation locale de démonstration.
 - Notifications : voir les notifications de démonstration.
 - Profil : choisir un pseudonyme local.
-- Navigation mobile adaptée avec barre inférieure.
+- Navigation mobile avec barre inférieure.
 
-## Tester
+## Déploiement Vercel
 
-Ouvre `index.html` dans un navigateur, ou active GitHub Pages dans les paramètres du dépôt. Le workflow `.github/workflows/pages.yml` tente de publier automatiquement le site à chaque push sur `main`.
+Le dépôt est préparé pour un déploiement statique Vercel depuis la branche `main`.
 
-Adresse GitHub Pages prévue : https://wylhemjustine13-bit.github.io/Pulse-Lycee/
+1. Connecter le dépôt GitHub `wylhemjustine13-bit/Pulse-Lycee` à Vercel.
+2. Choisir le framework **Other** (site statique).
+3. Laisser la commande de build vide.
+4. Laisser le répertoire de sortie à la racine du dépôt (`.`).
+5. Lancer le déploiement.
+
+Le fichier `vercel.json` active les URL propres. Chaque mise à jour de la branche `main` pourra ensuite déclencher un nouveau déploiement si l'intégration Git est activée.
 
 ## Limites importantes
 
