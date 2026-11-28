@@ -1,158 +1,47 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="Hiera Sociale — le réseau de la vie au lycée.">
-  <title>Hiera Sociale</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1c2740;--text:#f4f6fb;--muted:#aab5ca;--line:#2b3854;--accent:#8b9cff;--accent2:#b7c2ff;--good:#72d6b1}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#202c50 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#8294ff,#bd8cff);color:#10172a;font-weight:900;font-size:20px}.brand h1{font-size:20px;margin:0}.brand p{margin:0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;align-items:center}.pill,.btn{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--panel);color:var(--text)}.btn.primary{background:var(--accent);color:#11182a;border-color:transparent;font-weight:750}.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 245px;gap:18px}.panel{background:rgba(21,29,49,.92);border:1px solid var(--line);border-radius:18px;padding:16px}.nav{display:grid;gap:7px}.nav button{width:100%;text-align:left;background:transparent;border:0;color:var(--muted);padding:11px 12px;border-radius:11px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.nav .hint{margin-top:12px;color:var(--muted);font-size:12px}.feed-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.feed-head h2{margin:0;font-size:20px}.composer textarea{width:100%;resize:vertical;min-height:86px;background:#0e1628;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}.composer textarea:focus,input:focus{border-color:var(--accent)}.composer-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:var(--muted);font-size:12px}.post{margin-top:14px}.post-top{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#34446b;color:#e5eaff;font-weight:800}.who{font-weight:700}.when{font-size:12px;color:var(--muted)}.post p{margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}.post-actions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px}.post-actions button{background:transparent;color:var(--muted);border:0;padding:6px 9px;border-radius:8px}.post-actions button:hover{background:var(--panel2);color:var(--text)}.right h3{font-size:14px;margin:0 0 12px}.right p,.muted{color:var(--muted);font-size:13px}.rule{height:1px;background:var(--line);margin:15px 0}.tag{display:inline-block;border-radius:999px;padding:4px 8px;background:#253453;color:#cbd5ff;font-size:11px}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e7ebff;color:#121a30;padding:10px 15px;border-radius:12px;display:none;box-shadow:0 8px 30px #0006}.foot{margin-top:22px;text-align:center;color:#77839b;font-size:11px}.auth-layer{position:fixed;inset:0;background:#050914d9;display:none;place-items:center;padding:16px;z-index:10}.auth-layer.open{display:grid}.auth-box{width:min(100%,430px);background:#151d31;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 80px #0009}.auth-box h2{margin:0 0 6px}.auth-box p{color:var(--muted);font-size:13px}.auth-tabs{display:flex;gap:8px;margin:18px 0}.auth-tabs button{flex:1}.auth-box label{display:block;font-size:13px;margin:12px 0 6px;color:var(--muted)}.auth-box input{width:100%;background:#0e1628;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px}.auth-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.auth-warning{background:#292b42;border:1px solid #55527a;border-radius:10px;padding:10px;color:#d9dcff!important;font-size:12px!important}
-    @media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{display:none}}@media(max-width:620px){.shell{padding:13px}.layout{display:block}.left{display:none}.top{align-items:flex-start}.top-actions .pill{display:none}.panel{padding:13px}.feed{margin-top:12px}.brand h1{font-size:18px}}
-  </style>
-</head>
-<body>
-  <div class="shell">
-    <header class="top">
-      <div class="brand"><div class="logo">H</div><div><h1>Hiera Sociale</h1><p>Le réseau de la vie au lycée</p></div></div>
-      <div class="top-actions"><span class="pill">✦ Espace élève</span><button class="btn" id="authOpen">Se connecter</button><button class="btn" id="profileBtn">Mon profil</button></div>
-    </header>
-    <div class="layout">
-      <aside class="panel left">
-        <nav class="nav" aria-label="Navigation principale">
-          <button class="active" data-section="Fil d’actualité">⌂　Fil d’actualité</button>
-          <button data-section="Messages">✉　Messages</button>
-          <button data-section="Groupes">◎　Groupes</button>
-          <button data-section="Notifications">♧　Notifications</button>
-          <button data-section="Mon profil">◉　Mon profil</button>
-        </nav>
-        <div class="rule"></div><span class="tag">Version prototype</span>
-        <p class="hint">Un espace pensé pour échanger autour de la vie scolaire, dans le respect de chacun.</p>
-      </aside>
-      <main class="feed">
-        <div class="feed-head"><h2 id="sectionTitle">Fil d’actualité</h2><span class="tag">Bienvenue</span></div>
-        <section class="panel composer">
-          <div class="post-top"><div class="avatar">É</div><div><div class="who">Espace de publication</div><div class="when">Partage une idée avec la communauté</div></div></div>
-          <form id="postForm"><textarea id="postText" maxlength="500" placeholder="Quoi de neuf au lycée ?" aria-label="Contenu de la publication"></textarea><div class="composer-foot"><span id="count">0 / 500</span><button class="btn primary" type="submit">Publier ↗</button></div></form>
-        </section>
-        <div id="posts" aria-live="polite">
-          <article class="panel post"><div class="post-top"><div class="avatar">H</div><div><div class="who">Hiera Sociale <span class="tag">Annonce</span></div><div class="when">Message de bienvenue</div></div></div><p>Bienvenue sur Hiera Sociale ! Cet espace a vocation à rassembler la communauté du lycée, partager les actualités et faire vivre les projets dans un cadre bienveillant.</p><div class="post-actions"><button type="button" data-like>♡ J’aime</button><button type="button" data-demo="Les commentaires seront disponibles dans une prochaine version.">▢ Commenter</button><button type="button" data-report>⚑ Signaler</button></div></article>
-        </div>
-      </main>
-      <aside class="panel right">
-        <h3>À découvrir</h3><p>Les projets, clubs et événements de ton établissement pourront être mis en avant ici.</p><div class="rule"></div>
-        <h3>Nos principes</h3><p>Respect · Bienveillance · Confidentialité · Inclusion</p><div class="rule"></div>
-        <h3>Un espace plus sûr</h3><p>Les signalements et outils de modération feront partie des prochaines étapes.</p>
-      </aside>
-    </div>
-    <footer class="foot">Hiera Sociale · Prototype d’interface · Aucune donnée n’est envoyée à un serveur.</footer>
-  </div>
-  <div class="auth-layer" id="authLayer" role="dialog" aria-modal="true" aria-labelledby="authTitle"><section class="auth-box"><h2 id="authTitle">Bienvenue sur Hiera Sociale</h2><p id="authSubtitle">Connecte-toi pour retrouver ton espace.</p><form id="authForm"><label for="username">Pseudonyme</label><input id="username" name="username" maxlength="24" autocomplete="nickname" placeholder="Ex. EleveCurieux" required><p class="auth-warning">Mode démonstration : ton pseudonyme reste sur cet appareil. Aucun mot de passe ni vrai compte n'est créé. N'utilise pas d'information personnelle.</p><div class="auth-actions"><button class="btn" id="authClose" type="button">Fermer</button><button class="btn primary" type="submit" id="authSubmit">Continuer</button></div></form></section></div>
-  <div class="toast" id="toast" role="status"></div>
-  <script>
-    const form=document.querySelector('#postForm');
-    const field=document.querySelector('#postText');
-    const posts=document.querySelector('#posts');
-    const count=document.querySelector('#count');
-    const toast=document.querySelector('#toast');
-    const composer=document.querySelector('.composer');
-    const authLayer=document.querySelector('#authLayer');
-    const authForm=document.querySelector('#authForm');
-    const authButton=document.querySelector('#authOpen');
-    const STORAGE_KEY='hiera-demo-posts-v1';
-    let username=sessionStorage.getItem('hiera-demo-user')||'';
-    const welcome=posts.innerHTML;
-    let savedPosts=[];
-    function notify(message){
-      toast.textContent=message;toast.style.display='block';
-      clearTimeout(window.toastTimer);
-      window.toastTimer=setTimeout(()=>toast.style.display='none',2600);
-    }
-    function safeLoad(){
-      try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(data)?data:[]}
-      catch{return []}
-    }
-    function savePosts(){
-      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(savedPosts));}
-      catch{notify('Stockage indisponible sur cet appareil.');}
-    }
-    function initials(name){return (name||'É').slice(0,1).toUpperCase()}
-    function makePost(item){
-      const article=document.createElement('article');article.className='panel post';
-      const top=document.createElement('div');top.className='post-top';
-      const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=initials(item.author);
-      const details=document.createElement('div');
-      const who=document.createElement('div');who.className='who';who.textContent=item.author||'Visiteur';
-      const when=document.createElement('div');when.className='when';when.textContent=item.date||'Publication locale';
-      details.append(who,when);top.append(avatar,details);
-      const paragraph=document.createElement('p');paragraph.textContent=item.text;
-      const actions=document.createElement('div');actions.className='post-actions';
-      const like=document.createElement('button');like.type='button';like.textContent=item.liked?'♥ Aimé':'♡ J’aime';
-      like.addEventListener('click',()=>{item.liked=!item.liked;like.textContent=item.liked?'♥ Aimé':'♡ J’aime';savePosts()});
-      const report=document.createElement('button');report.type='button';report.textContent='⚑ Signaler';
-      report.addEventListener('click',()=>notify('Signalement de démonstration : aucun modérateur ne le reçoit.'));
-      actions.append(like,report);article.append(top,paragraph,actions);return article;
-    }
-    function renderFeed(){
-      posts.innerHTML=welcome;
-      savedPosts.forEach(item=>posts.append(makePost(item)));
-      posts.querySelectorAll('[data-like]').forEach(button=>button.addEventListener('click',()=>button.textContent=button.textContent.startsWith('♡')?'♥ Aimé':'♡ J’aime'));
-    }
-    function updateAccountButton(){authButton.textContent=username?'Déconnexion':'Profil démo'}
-    function showSection(section){
-      document.querySelector('#sectionTitle').textContent=section;
-      composer.style.display=section==='Fil d’actualité'?'block':'none';
-      if(section==='Fil d’actualité'){renderFeed();return}
-      const panel=document.createElement('section');panel.className='panel';
-      const heading=document.createElement('h3');heading.textContent=section;
-      const description=document.createElement('p');description.className='muted';
-      const empty=document.createElement('div');empty.className='empty';
-      if(section==='Mon profil'){
-        description.textContent='Ton espace de démonstration sur cet appareil.';
-        empty.textContent=username?'Connecté en mode démo sous le pseudonyme : '+username:'Aucun pseudonyme choisi pour le moment.';
-        const edit=document.createElement('button');edit.className='btn primary';edit.textContent=username?'Changer de pseudonyme':'Choisir un pseudonyme';
-        edit.addEventListener('click',openAuth);panel.append(heading,description,empty,edit);
-      }else if(section==='Groupes'){
-        description.textContent='Exemples de communautés à créer avec ton lycée.';
-        ['Club de lecture','Sport et activités','Projets et entraide'].forEach(name=>{const row=document.createElement('p');row.textContent='◎  '+name+' · bientôt disponible';panel.append(row)});
-        panel.prepend(heading,description);
-      }else if(section==='Notifications'){
-        description.textContent='Les notifications seront reliées aux comptes et aux activités lorsque le serveur sera prêt.';
-        empty.textContent='Aucune notification pour le moment.';panel.append(heading,description,empty);
-      }else{
-        description.textContent='La messagerie privée sera ajoutée après la mise en place des comptes sécurisés et des outils de modération.';
-        empty.textContent='Aucune conversation. La messagerie n’est pas encore activée.';panel.append(heading,description,empty);
-      }
-      posts.replaceChildren(panel);
-    }
-    function openAuth(){document.querySelector('#authTitle').textContent='Ton profil de démonstration';document.querySelector('#authSubtitle').textContent='Choisis un pseudonyme pour utiliser la maquette.';document.querySelector('#authSubmit').textContent='Continuer';document.querySelector('#username').value=username;authLayer.classList.add('open')}
-    field.addEventListener('input',()=>count.textContent=field.value.length+' / 500');
-    form.addEventListener('submit',event=>{
-      event.preventDefault();const value=field.value.trim();
-      if(!value){notify('Écris un message avant de publier.');return}
-      const item={id:Date.now(),author:username||'Visiteur',text:value,date:'À l’instant · enregistré sur cet appareil',liked:false};
-      savedPosts.unshift(item);savePosts();renderFeed();field.value='';count.textContent='0 / 500';notify('Publication enregistrée sur cet appareil.');
-    });
-    document.querySelectorAll('[data-section]').forEach(button=>button.addEventListener('click',()=>{
-      document.querySelectorAll('[data-section]').forEach(item=>item.classList.remove('active'));
-      button.classList.add('active');showSection(button.dataset.section);
-    }));
-    document.querySelector('#profileBtn').addEventListener('click',()=>document.querySelector('[data-section="Mon profil"]').click());
-    authButton.addEventListener('click',()=>{
-      if(username){username='';sessionStorage.removeItem('hiera-demo-user');updateAccountButton();notify('Déconnecté de la maquette.');}
-      else openAuth();
-    });
-    document.querySelector('#authClose').addEventListener('click',()=>authLayer.classList.remove('open'));
-    authLayer.addEventListener('click',event=>{if(event.target===authLayer)authLayer.classList.remove('open')});
-    authForm.addEventListener('submit',event=>{
-      event.preventDefault();const value=document.querySelector('#username').value.trim();
-      if(!/^[a-zA-Z0-9_-]{3,24}$/.test(value)){notify('Choisis 3 à 24 caractères : lettres, chiffres, _ ou -.');return}
-      username=value;sessionStorage.setItem('hiera-demo-user',username);updateAccountButton();authLayer.classList.remove('open');notify('Pseudonyme activé sur cet appareil.');
-      if(document.querySelector('#sectionTitle').textContent==='Mon profil')showSection('Mon profil');
-    });
-    savedPosts=safeLoad();updateAccountButton();renderFeed();
-  </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10172b">
+<meta name="description" content="Hiera Sociale — un espace d'échange pour la communauté scolaire."><title>Hiera Sociale</title>
+<style>
+:root{--bg:#0b1020;--surface:#141d32;--surface2:#1b2944;--line:#2c3b5b;--text:#f4f6ff;--muted:#aab5cb;--accent:#a9b5ff;--accent2:#d4a9ff;--green:#80dfc0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#28345b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:18px}.top{height:64px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#9aa9ff,#d6a5ff);display:grid;place-items:center;color:#111a30;font-weight:900;font-size:23px}.brand h1{font-size:19px;margin:0}.brand small{color:var(--muted)}.topright{display:flex;gap:8px;align-items:center}.btn,.navbtn{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--surface2);color:var(--text)}.btn.primary{background:var(--accent);border-color:transparent;color:#11182d;font-weight:750}.btn.ghost{background:transparent}.layout{display:grid;grid-template-columns:215px minmax(0,1fr) 230px;gap:16px}.panel{background:rgba(20,29,50,.95);border:1px solid var(--line);border-radius:18px;padding:16px}.sidebar{height:max-content;position:sticky;top:14px}.nav{display:grid;gap:6px}.navbtn{text-align:left;background:transparent;border-color:transparent;color:var(--muted);padding:11px}.navbtn.active,.navbtn:hover{background:var(--surface2);color:white}.navbtn span{display:inline-block;width:25px}.tiny{font-size:12px;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.sectionhead h2{margin:0;font-size:21px}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#293858;color:#d9e0ff}.composer textarea,.field{width:100%;border:1px solid var(--line);background:#0e172a;color:var(--text);border-radius:12px;padding:12px;outline:none}.composer textarea{min-height:90px;resize:vertical}.composer textarea:focus,.field:focus{border-color:var(--accent)}.composefoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.post{margin-top:13px}.author{display:flex;align-items:center;gap:10px}.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#445b91,#765a9a);font-weight:800}.name{font-weight:700}.time{font-size:12px;color:var(--muted)}.postbody{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}.actions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px;flex-wrap:wrap}.actions button{border:0;background:transparent;color:var(--muted);padding:7px 9px;border-radius:9px}.actions button:hover{background:var(--surface2);color:white}.right h3{margin:0 0 9px;font-size:14px}.right p{font-size:13px;color:var(--muted)}.divider{height:1px;background:var(--line);margin:15px 0}.view{min-height:300px}.stack{display:grid;gap:12px}.row{display:flex;gap:9px;align-items:center}.grow{flex:1}.empty{padding:25px;text-align:center;color:var(--muted)}.item{padding:13px;border:1px solid var(--line);border-radius:13px;background:#111a2d}.item h3{font-size:15px;margin:0 0 4px}.item p{margin:4px 0;color:var(--muted);font-size:13px}.chatlist{display:grid;gap:8px}.chatitem{text-align:left;width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#111a2d;color:var(--text)}.chatitem.active{border-color:var(--accent)}.chatwindow{display:flex;flex-direction:column;min-height:380px}.bubbles{flex:1;display:flex;flex-direction:column;gap:9px;padding:14px 0}.bubble{max-width:82%;background:#243452;padding:10px 13px;border-radius:14px 14px 14px 4px}.bubble.mine{align-self:flex-end;background:#4d5790;border-radius:14px 14px 4px 14px}.sendrow{display:flex;gap:8px}.sendrow input{flex:1;min-width:0}.muted{color:var(--muted)}.notice{padding:11px;border:1px solid #625a87;background:#292844;border-radius:12px;color:#e3ddff;font-size:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8eaff;color:#111a30;padding:10px 15px;border-radius:12px;display:none;z-index:20}.bottomnav{display:none}.modal{position:fixed;inset:0;background:#050914dd;display:none;place-items:center;padding:16px;z-index:10}.modal.open{display:grid}.modalbox{width:min(100%,440px);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}.modalbox h2{margin:0 0 10px}.modalbox label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.foot{text-align:center;color:#77839b;font-size:11px;margin:20px 0 8px}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.right{display:none}}@media(max-width:620px){.app{padding:12px 12px 82px}.layout{display:block}.sidebar{display:none}.top{height:56px}.brand h1{font-size:17px}.topright .tiny{display:none}.topright .btn{padding:8px 10px}.panel{padding:13px}.feed{margin-top:4px}.bottomnav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;background:#111a2df5;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:5}.bottomnav button{background:transparent;border:0;color:var(--muted);font-size:10px;padding:5px 1px}.bottomnav button b{display:block;font-size:18px;font-weight:500}.bottomnav button.active{color:var(--accent)}.chatwindow{min-height:60vh}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo">H</div><div><h1>Hiera Sociale</h1><small>La communauté commence ici</small></div></div><div class="topright"><span class="tiny" id="userLabel">Mode découverte</span><button class="btn" id="profileAction">Mon profil</button></div></header>
+<div class="layout"><aside class="panel sidebar"><nav class="nav" id="sideNav">
+<button class="navbtn active" data-view="feed"><span>⌂</span> Fil d'actualité</button><button class="navbtn" data-view="messages"><span>✉</span> Messages</button><button class="navbtn" data-view="groups"><span>◎</span> Groupes</button><button class="navbtn" data-view="notifications"><span>♧</span> Notifications</button><button class="navbtn" data-view="profile"><span>◉</span> Mon profil</button></nav><div class="divider"></div><span class="tag">Hiera · Espace scolaire</span><p class="tiny">Respect, entraide et échanges positifs.</p></aside>
+<main><div class="sectionhead"><h2 id="viewTitle">Fil d'actualité</h2><span class="tag">Bienvenue</span></div><div id="view" class="view"></div></main>
+<aside class="panel right"><h3>Bienvenue sur Hiera</h3><p>Un espace pour partager les idées, les projets et les actualités de la communauté scolaire.</p><div class="divider"></div><h3>Les règles Hiera</h3><p>🤝 Respecter chacun<br>🛡️ Protéger ses informations<br>💬 Échanger avec bienveillance<br>🚩 Signaler les contenus problématiques</p><div class="divider"></div><div class="notice">Prototype de démonstration : les données restent sur cet appareil. Aucun compte réel ni service de messagerie en ligne n'est activé.</div></aside></div>
+<footer class="foot">Hiera Sociale · Prototype local · Ne partage pas de données personnelles.</footer></div>
+<nav class="bottomnav" id="bottomNav"><button class="active" data-view="feed"><b>⌂</b>Accueil</button><button data-view="messages"><b>✉</b>Messages</button><button data-view="groups"><b>◎</b>Groupes</button><button data-view="notifications"><b>♧</b>Alertes</button><button data-view="profile"><b>◉</b>Profil</button></nav>
+<div class="modal" id="modal"><section class="modalbox"><h2 id="modalTitle">Créer</h2><div id="modalContent"></div><div class="modalactions"><button class="btn ghost" id="modalCancel">Annuler</button><button class="btn primary" id="modalSave">Enregistrer</button></div></section></div><div class="toast" id="toast" role="status"></div>
+<script>
+const KEY='hiera-sociale-demo-v2';
+const defaults={user:'',posts:[{id:'welcome',author:'Hiera Sociale',text:'Bienvenue sur Hiera Sociale ! Ici, tu peux découvrir la communauté, partager tes idées et imaginer des projets ensemble. ✨',date:'Message de bienvenue',likes:0,liked:false}],groups:[{id:'club',name:'Club de lecture',description:'Partager nos lectures et nos découvertes.',members:12},{id:'entraide',name:'Entraide scolaire',description:'Réviser ensemble et partager des astuces.',members:24}],chats:[{id:'demo',name:'Bienvenue sur Hiera',messages:[{from:'Hiera',text:'Bienvenue ! Ceci est une conversation de démonstration, visible uniquement sur cet appareil.'}]}],notifications:[{id:'n1',text:'Bienvenue dans la communauté Hiera Sociale.',date:'À l’instant'}]};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{data={...defaults}}
+let current='feed',chatId='demo',modalAction=null;
+const $=s=>document.querySelector(s),view=$('#view');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast('Stockage local indisponible.')}}
+function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2300)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initials(s){return (s||'H').trim().slice(0,1).toUpperCase()}
+function setView(v){current=v;const labels={feed:"Fil d'actualité",messages:'Messages',groups:'Groupes',notifications:'Notifications',profile:'Mon profil'};$('#viewTitle').textContent=labels[v];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render()}
+function render(){if(current==='feed')renderFeed();if(current==='messages')renderMessages();if(current==='groups')renderGroups();if(current==='notifications')renderNotifications();if(current==='profile')renderProfile();$('#userLabel').textContent=data.user?'Connecté : '+data.user:'Mode découverte'}
+function renderFeed(){view.innerHTML='<section class="panel composer"><div class="row"><div class="avatar">'+esc(initials(data.user||'É'))+'</div><div><b>Partager avec la communauté</b><div class="tiny">Une idée, une actualité ou un projet ?</div></div></div><textarea class="field" id="postText" maxlength="500" placeholder="Quoi de neuf dans la communauté ?"></textarea><div class="composefoot"><span class="tiny" id="charCount">0 / 500</span><button class="btn primary" id="publish">Publier ↗</button></div></section><div id="feedPosts"></div>';
+$('#postText').addEventListener('input',e=>$('#charCount').textContent=e.target.value.length+' / 500');
+$('#publish').onclick=()=>{let t=$('#postText').value.trim();if(!t)return toast('Écris un message avant de publier.');data.posts.unshift({id:crypto.randomUUID?.()||String(Date.now()),author:data.user||'Visiteur',text:t,date:'À l’instant',likes:0,liked:false});data.notifications.unshift({id:String(Date.now()),text:'Ta publication a été ajoutée à ce prototype local.',date:'À l’instant'});save();renderFeed();toast('Publication ajoutée sur cet appareil.')};
+const feed=$('#feedPosts');if(!data.posts.length){feed.innerHTML='<div class="panel empty">Aucune publication pour le moment.</div>';return}
+data.posts.forEach(p=>{const el=document.createElement('article');el.className='panel post';el.innerHTML='<div class="author"><div class="avatar">'+esc(initials(p.author))+'</div><div><div class="name">'+esc(p.author)+'</div><div class="time">'+esc(p.date)+'</div></div></div><p class="postbody">'+esc(p.text)+'</p><div class="actions"><button data-like="'+esc(p.id)+'">'+(p.liked?'♥':'♡')+' J’aime · '+(p.likes||0)+'</button><button data-report="'+esc(p.id)+'">⚑ Signaler</button></div>';feed.append(el)});
+feed.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{let p=data.posts.find(x=>x.id===b.dataset.like);if(!p)return;p.liked=!p.liked;p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1));save();renderFeed()});
+feed.querySelectorAll('[data-report]').forEach(b=>b.onclick=()=>toast('Démo : aucun signalement réel n’est envoyé.'));
+}
+function renderGroups(){view.innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:12px"><p class="muted">Découvre des espaces autour de tes centres d’intérêt.</p><button class="btn primary" id="newGroup">＋ Créer</button></div><div class="stack" id="groupList"></div>';$('#newGroup').onclick=()=>openModal('Créer un groupe',[{label:'Nom du groupe',id:'gname',placeholder:'Ex. Club de musique'},{label:'Description',id:'gdesc',placeholder:'De quoi parle ce groupe ?'}],vals=>{if(!vals.gname.trim())return toast('Ajoute un nom de groupe.');data.groups.unshift({id:String(Date.now()),name:vals.gname.trim(),description:vals.gdesc.trim(),members:1});save();renderGroups();toast('Groupe créé sur cet appareil.')});let list=$('#groupList');data.groups.forEach(g=>{let e=document.createElement('article');e.className='item';e.innerHTML='<div class="row"><div class="avatar">◎</div><div class="grow"><h3>'+esc(g.name)+'</h3><p>'+esc(g.description||'Aucune description')+'</p><span class="tiny">'+g.members+' membre(s) · Démo locale</span></div><button class="btn" data-join="'+esc(g.id)+'">Voir</button></div>';list.append(e)});list.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>toast('Les groupes partagés nécessitent un serveur et de vrais comptes.'))}
+function renderMessages(){view.innerHTML='<div class="notice" style="margin-bottom:12px">Messagerie de démonstration : les messages sont enregistrés uniquement sur cet appareil et ne sont envoyés à personne.</div><div class="stack"><div class="chatlist" id="chatList"></div><section class="panel chatwindow"><b id="chatTitle">Conversation</b><div class="bubbles" id="bubbles"></div><form class="sendrow" id="sendForm"><input class="field" id="chatInput" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button class="btn primary">Envoyer</button></form></section></div>';const list=$('#chatList');data.chats.forEach(c=>{let b=document.createElement('button');b.className='chatitem'+(c.id===chatId?' active':'');b.textContent='✉  '+c.name;b.onclick=()=>{chatId=c.id;renderMessages()};list.append(b)});const c=data.chats.find(x=>x.id===chatId)||data.chats[0];if(!c)return;$('#chatTitle').textContent=c.name;const bubbles=$('#bubbles');c.messages.forEach(m=>{let d=document.createElement('div');d.className='bubble'+(m.from==='Moi'?' mine':'');d.textContent=m.from+': '+m.text;bubbles.append(d)});$('#sendForm').onsubmit=e=>{e.preventDefault();let t=$('#chatInput').value.trim();if(!t)return;c.messages.push({from:'Moi',text:t});save();renderMessages()}}
+function renderNotifications(){view.innerHTML='<div class="stack" id="notifs"></div>';let n=$('#notifs');if(!data.notifications.length){n.innerHTML='<div class="panel empty">Tu es à jour !</div>';return}data.notifications.forEach(x=>{let d=document.createElement('div');d.className='item';d.innerHTML='<div class="row"><div class="avatar">♧</div><div><b>'+esc(x.text)+'</b><div class="tiny">'+esc(x.date)+'</div></div></div>';n.append(d)})}
+function renderProfile(){view.innerHTML='<section class="panel"><div class="row"><div class="avatar" style="width:58px;height:58px;font-size:22px">'+esc(initials(data.user||'É'))+'</div><div><h3 style="margin:0">'+esc(data.user||'Visiteur')+'</h3><div class="tiny">Profil local · Hiera Sociale</div></div></div><div class="divider"></div><p class="muted">Choisis un pseudonyme pour personnaliser cette maquette. Évite ton nom complet, ton adresse, ton numéro ou toute information privée.</p><button class="btn primary" id="editName">Modifier mon pseudonyme</button></section><div class="notice" style="margin-top:12px">Ce profil n'est pas un compte en ligne. Il n'est visible que dans les données locales de ce navigateur.</div>';$('#editName').onclick=()=>openModal('Mon pseudonyme',[{label:'Pseudonyme (3 à 20 caractères)',id:'uname',placeholder:'Ex. EleveCurieux',value:data.user}],v=>{let name=v.uname.trim();if(!/^[a-zA-Z0-9_-]{3,20}$/.test(name))return toast('Utilise 3 à 20 lettres, chiffres, _ ou -.');data.user=name;save();renderProfile();toast('Pseudonyme enregistré localement.')})}
+function openModal(title,fields,done){modalAction=done;$('#modalTitle').textContent=title;$('#modalContent').innerHTML=fields.map(f=>'<label for="'+f.id+'">'+esc(f.label)+'</label><input class="field" id="'+f.id+'" maxlength="100" placeholder="'+esc(f.placeholder||'')+'" value="'+esc(f.value||'')+'">').join('');$('#modal').classList.add('open');$('#modalSave').onclick=()=>{let vals={};fields.forEach(f=>vals[f.id]=$('#'+f.id).value);done(vals);if(!$('#toast').textContent.includes('Ajoute')&&!$('#toast').textContent.includes('Utilise'))$('#modal').classList.remove('open')}}
+$('#modalCancel').onclick=()=>$('#modal').classList.remove('open');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));$('#profileAction').onclick=()=>setView('profile');render();
+</script></body></html>
