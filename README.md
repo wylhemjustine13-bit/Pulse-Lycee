@@ -1,24 +1,45 @@
 # Hiera Sociale
 
-Hiera Sociale est un projet de réseau social destiné à la communauté d'un lycée.
+Hiera Sociale est un projet de réseau social pensé pour la communauté scolaire et destiné à évoluer dans l'écosystème Hiera.
 
-## Prototype actuel
+## Prototype disponible
 
-- Interface responsive adaptée au téléphone et à l'ordinateur.
-- Fil d'actualité avec publications ajoutées localement dans la page.
-- Navigation visuelle entre les rubriques prévues.
-- Première identité graphique Hiera Sociale.
+L'interface actuelle est une démonstration web responsive, utilisable sur téléphone et ordinateur.
 
-## Accéder au prototype en ligne
+- Fil d'actualité : créer des publications locales et réagir avec « J'aime ».
+- Groupes : consulter des exemples et créer des groupes de démonstration.
+- Messages : essayer une conversation locale de démonstration.
+- Notifications : voir les notifications de démonstration.
+- Profil : choisir un pseudonyme local.
+- Navigation mobile adaptée avec barre inférieure.
 
-Après activation de GitHub Pages et réussite du workflow `Deploy Hiera Sociale demo to GitHub Pages`, le site sera disponible à l'adresse :
+## Tester
 
-https://wylhemjustine13-bit.github.io/Pulse-Lycee/
+Ouvre `index.html` dans un navigateur, ou active GitHub Pages dans les paramètres du dépôt. Le workflow `.github/workflows/pages.yml` tente de publier automatiquement le site à chaque push sur `main`.
 
-Le workflow de publication se trouve dans `.github/workflows/pages.yml` et se lance à chaque push sur `main`.
+Adresse GitHub Pages prévue : https://wylhemjustine13-bit.github.io/Pulse-Lycee/
 
-## Important : limites de cette version
+## Limites importantes
 
-Cette première version est une maquette front-end. Les publications ne sont pas enregistrées sur un serveur et aucun compte réel n'est créé. La messagerie, les profils, les signalements et la modération nécessitent un backend sécurisé avant une utilisation réelle par des élèves.
+Cette version est un prototype front-end. Les données sont stockées dans le navigateur sur l'appareil utilisé. Elles ne sont pas synchronisées entre utilisateurs ou appareils.
 
-Avant tout déploiement public auprès de mineurs, il faudra prévoir notamment une authentification sécurisée, des règles de confidentialité adaptées, une modération et un processus de signalement, ainsi que l'accord et l'encadrement de l'établissement.
+- Le pseudonyme n'est pas un vrai compte.
+- Les messages et groupes ne sont pas partagés avec d'autres personnes.
+- Les publications et réactions ne sont pas envoyées à un serveur.
+- Les signalements ne sont pas transmis à une équipe de modération.
+- Aucun appel audio ou vidéo n'est activé.
+
+Ne saisis pas de mot de passe ni d'information personnelle dans cette démonstration.
+
+## Prochaines étapes avant une vraie ouverture
+
+1. Créer un backend et une base de données hébergés.
+2. Mettre en place une authentification sécurisée et des invitations contrôlées.
+3. Synchroniser publications, réactions, groupes et conversations.
+4. Ajouter blocage, signalement, modération et outils de gestion.
+5. Définir les règles communautaires et la politique de confidentialité avec l'établissement.
+6. Tester la sécurité et les parcours avec des comptes fictifs avant toute utilisation réelle.
+
+Comme le service est destiné à un public scolaire pouvant inclure des mineurs, la collecte de données doit rester minimale et le lancement réel doit être encadré par l'établissement et les responsables compétents.
+
+Voir aussi : [SECURITY.md](SECURITY.md) et [AUTH_PLAN.md](AUTH_PLAN.md).
